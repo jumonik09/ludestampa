@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1e8d7">
+  <title>Feliz Natal | Lud Estamparia</title>
+  <style>
+    :root {
+      color-scheme: light; --ink: #26352c; --paper: #ece3d4; --red: #833b36;
+      --lud-yellow: #f4c400; --lud-olive: #576b3f; --lud-mauve: #a06287;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100svh; display: grid; place-items: center;
+      padding: clamp(12px, 4vw, 56px); background: var(--paper); color: var(--ink);
+      background-image: radial-gradient(ellipse at top, #fffbf3 0%, transparent 70%),
+        repeating-linear-gradient(0deg, #68442a0b 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, #fff6 0 1px, transparent 1px 4px);
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+    .card {
+      width: min(100%, 1100px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      background: linear-gradient(145deg, #fffdf7, #faf3e7); border: 1px solid #e8ddcb;
+      border-radius: 24px; overflow: hidden;
+      box-shadow: 0 26px 70px #44332826, 0 2px 8px #44332812;
+    }
+    .art {
+      position: relative; isolation: isolate; display: grid; place-items: center;
+      background: #19362d; min-height: 580px; overflow: hidden;
+      padding: clamp(28px, 4vw, 52px) clamp(22px, 4vw, 44px) 30px;
+      align-content: center;
+      background-image: radial-gradient(ellipse at 50% 43%, #4c694f 0, transparent 68%),
+        repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, #00000014 0 1px, transparent 1px 4px);
+    }
+    .art::after {
+      content: ""; position: absolute; inset: 17px; border: 1px dashed #eed5a86b;
+      border-radius: 14px; z-index: -1; box-shadow: inset 0 0 50px #142b224d;
+    }
+    .tree {
+      position: relative; width: min(78%, 328px); display: grid; justify-items: center;
+      padding: 0; background: transparent; border: 0; cursor: pointer;
+      filter: drop-shadow(0 11px 9px #13251da6);
+      border-radius: 8px;
+    }
+    .tree:disabled { cursor: default; }
+    .star { color: #f5ce75; font: 64px/1 Georgia, serif; margin-bottom: 3px; text-shadow: 0 0 24px #f4c40034; }
+    .tree[aria-pressed="true"] .star { text-shadow: 0 0 18px #ffd65c; }
+    .ornament {
+      --light: #ffe196;
+      position: absolute; left: var(--x); top: var(--y); width: 10px; height: 10px;
+      border-radius: 50%; background: #e0bb78; border: 1px dashed #fff1cd;
+      transform: translate(-50%, -50%); opacity: .7;
+    }
+    .ornament.pink { --light: #ffb2c1; }
+    .ornament.green { --light: #b5eea0; }
+    .ornament.blue { --light: #aee1fb; }
+    .tree[aria-pressed="true"] .ornament {
+      background: var(--light); box-shadow: 0 0 7px 2px var(--light), 0 0 17px 3px var(--light);
+      opacity: 1;
+    }
+    .tier {
+      height: 65px; display: flex; margin-top: -1px; overflow: hidden;
+      clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+    }
+    .tier:nth-child(2) { width: 42%; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    .tier:nth-child(3) { width: 61%; }
+    .tier:nth-child(4) { width: 81%; }
+    .tier:nth-child(5) { width: 100%; }
+    .patch {
+      flex: 1; border: 1px dashed #fff7;
+      box-shadow: inset 0 0 12px #271a1740, inset 0 1px 0 #fff4de40;
+    }
+    .gingham {
+      background-color: #923d38;
+      background-image: repeating-linear-gradient(0deg, #f2bfa64d 0 6px, transparent 6px 14px),
+        repeating-linear-gradient(90deg, #f2bfa64d 0 6px, transparent 6px 14px);
+    }
+    .dots { background: radial-gradient(circle, #ffebbd 1.5px, transparent 2px) 0 0 / 13px 13px #a46a31; }
+    .stripes { background: repeating-linear-gradient(55deg, #376856 0 8px, #73937a 8px 10px); }
+    .linen { background: repeating-linear-gradient(90deg, #d8baa2 0 2px, #edcfac 2px 5px); }
+    .mauve {
+      background: repeating-linear-gradient(45deg, #f3d7e03d 0 1px, transparent 1px 5px),
+        var(--lud-mauve);
+    }
+    .trunk { width: 15%; height: 38px; background: #b47753; border: 1px dashed #ffe4c5a0; }
+    .message { padding: clamp(32px, 5.4vw, 74px); align-self: center; }
+    h1 { margin: 0; font: 500 clamp(4rem, 8vw, 7rem)/.87 var(--serif); letter-spacing: -.055em; color: var(--red); }
+    h1 em { display: block; }
+    .message-rule { width: 58px; height: 1px; margin: 26px 0; border: 0; background: linear-gradient(90deg, #a57a34, #e0c38f); }
+    .greeting { max-width: 34ch; margin: 0; font: clamp(1.18rem, 2.1vw, 1.42rem)/1.44 var(--serif); text-wrap: pretty; }
+    .thanks { max-width: 40ch; margin: 15px 0 0; color: #514f46; font-size: .96rem; text-wrap: pretty; }
+    .signature { margin: 24px 0 0; font: italic 1rem/1.5 var(--serif); }
+    .signature strong { color: var(--lud-olive); font-size: 1.12rem; font-style: normal; font-weight: 600; }
+    .tree-note {
+      width: min(100%, 340px); min-height: 124px; margin: 12px 0 0;
+      display: grid; align-content: center; justify-items: center; gap: 8px;
+      padding: 10px 16px; border: 1px solid transparent; border-radius: 8px;
+      text-align: center; color: #ead8ae; font: italic 1rem/1.46 var(--serif);
+    }
+    .tree-note[hidden] { display: none; }
+    .note-seal {
+      display: grid; place-items: center; width: 23px; height: 23px;
+      border: 1px solid #d4ad65a6; border-radius: 50%;
+      color: #f5ce75; font: normal .85rem/1 Georgia, serif;
+    }
+    .tree[aria-pressed="true"] + .tree-note {
+      color: #fff6e2; border-color: #e5c17b55; background: #132b24b3;
+      background-image: linear-gradient(135deg, #e5c17b14, transparent 60%);
+      box-shadow: 0 6px 18px #0e211a36, inset 0 0 0 3px #e5c17b12;
+    }
+    .tree[aria-pressed="true"] + .tree-note .note-seal {
+      color: #26352c; background: #f5ce75; border-color: #f5ce75;
+      box-shadow: 0 0 0 3px #f5ce7524;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px; }
+    .actions > a {
+      display: inline-grid; min-height: 46px; place-items: center; padding: 8px 18px;
+      border: 1px solid transparent; border-radius: 30px; text-align: center;
+      text-decoration: none; font-size: .88rem; font-weight: 650;
+    }
+    .whatsapp { background: #294638; color: white; }
+    .actions > .site { border-color: var(--lud-mauve); color: #713e5e; }
+    .whatsapp:hover { background: #36604a; }
+    .site:hover { background: #f7edf2; }
+    .card-footer {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px 20px; padding: 13px clamp(22px, 4vw, 44px);
+      background: #faf4e9; border-top: 1px solid #e8ddcb;
+    }
+    .brand { display: block; width: clamp(78px, 8vw, 88px); height: auto; }
+    .credit { margin: 0; color: #645c51; font-size: .72rem; }
+    .credit a { color: inherit; text-underline-offset: .18em; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    .tree:focus-visible { outline-color: var(--lud-yellow); }
+    .spark { position: absolute; pointer-events: none; color: #ffe4ac; animation: twinkle 1.15s ease both; }
+    @keyframes twinkle {
+      from { opacity: 0; transform: translateY(10px) scale(.4); }
+      40% { opacity: 1; }
+      to { opacity: 0; transform: translateY(-20px) scale(1.25); }
+    }
+    @media (max-width: 760px) {
+      .card { width: min(100%, 540px); grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+      .art { min-height: 350px; padding: 25px 22px 19px; }
+      .art::after { inset: 12px; border-radius: 10px; }
+      .tree { width: min(68%, 230px); }
+      .tier { height: 41px; }
+      .trunk { height: 24px; }
+      .star { font-size: 43px; }
+      h1 { font-size: clamp(2.85rem, 10.5vw, 5rem); }
+      h1 em { display: inline; }
+      .message { padding: 34px clamp(22px, 7vw, 42px) 36px; }
+      .message-rule { margin: 20px 0; }
+      .tree-note { margin-top: 9px; }
+    }
+    @media (max-width: 440px) {
+      .actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .tree-note { padding-inline: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spark { animation: none; }
+    }
+  </style>
+  <script src="lud.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <div class="art">
+      <button class="tree" type="button" aria-label="Acender a árvore de Natal de retalhos" aria-pressed="false" aria-controls="tree-note" disabled>
+        <span class="star">✦</span>
+        <span class="tier"><span class="patch gingham"></span><span class="patch dots"></span></span>
+        <span class="tier"><span class="patch stripes"></span><span class="patch mauve"></span><span class="patch gingham"></span></span>
+        <span class="tier"><span class="patch dots"></span><span class="patch gingham"></span><span class="patch stripes"></span></span>
+        <span class="tier"><span class="patch gingham"></span><span class="patch linen"></span><span class="patch stripes"></span><span class="patch mauve"></span></span>
+        <span class="trunk"></span>
+        <span class="ornament" aria-hidden="true" style="--x: 48%; --y: 33%"></span>
+        <span class="ornament pink" aria-hidden="true" style="--x: 38%; --y: 49%"></span>
+        <span class="ornament blue" aria-hidden="true" style="--x: 65%; --y: 51%"></span>
+        <span class="ornament green" aria-hidden="true" style="--x: 28%; --y: 66%"></span>
+        <span class="ornament" aria-hidden="true" style="--x: 54%; --y: 67%"></span>
+        <span class="ornament blue" aria-hidden="true" style="--x: 17%; --y: 81%"></span>
+        <span class="ornament pink" aria-hidden="true" style="--x: 42%; --y: 84%"></span>
+        <span class="ornament green" aria-hidden="true" style="--x: 76%; --y: 82%"></span>
+      </button>
+      <div class="tree-note" id="tree-note" hidden>
+        <span class="note-seal" aria-hidden="true">✉</span>
+        <span class="note-text" role="status" aria-atomic="true">Toque na árvore para revelar uma surpresa.</span>
+      </div>
+    </div>
+    <section class="message" aria-labelledby="greeting">
+      <h1 id="greeting">Feliz <em>Natal!</em></h1>
+      <hr class="message-rule" aria-hidden="true">
+      <p class="greeting">Que o Natal seja de encontros, conversas sem pressa e abraços de quem você ama.</p>
+      <p class="thanks">Foi um prazer transformar suas ideias em peças especiais.</p>
+      <p class="thanks">Obrigada por confiar no nosso trabalho e por fazer parte do nosso ano.</p>
+      <p class="signature">Com carinho,<br><strong>Equipe Lud Estamparia</strong></p>
+      <div class="actions">
+        <a class="whatsapp" href="https://api.whatsapp.com/send?phone=5531987451282">Fale no WhatsApp</a>
+        <a class="site" href="https://ludestamparia.com.br/">Conheça nossos serviços</a>
+      </div>
+    </section>
+    <footer class="card-footer">
+      <img class="brand" src="lud-logo.png" width="300" height="162" alt="Lud Estamparia">
+      <p class="credit">Criado por <a href="https://mapin360.com/">mapin360.com</a></p>
+    </footer>
+  </main>
+</body>
+</html>

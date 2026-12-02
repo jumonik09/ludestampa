@@ -1,0 +1,172 @@
+.lud-natal {
+  color-scheme: light; --ink: #26352c; --paper: #ece3d4; --red: #833b36;
+  --lud-yellow: #f4c400; --lud-olive: #576b3f; --lud-mauve: #a06287;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+.lud-natal, .lud-natal * { box-sizing: border-box; }
+.lud-natal {
+  position: relative; isolation: isolate;
+  margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+  padding: clamp(12px, 4vw, 56px); color: var(--ink);
+  font: 16px/1.6 system-ui, sans-serif;
+}
+
+.lud-natal::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--paper);
+  background-image: radial-gradient(ellipse at top, #fffbf3 0%, transparent 70%),
+    repeating-linear-gradient(0deg, #68442a0b 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, #fff6 0 1px, transparent 1px 4px);
+}
+.lud-natal .card {
+  width: min(100%, 1100px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  background: linear-gradient(145deg, #fffdf7, #faf3e7); border: 1px solid #e8ddcb;
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 26px 70px #44332826, 0 2px 8px #44332812;
+}
+.lud-natal .art {
+  position: relative; isolation: isolate; display: grid; place-items: center;
+  background: #19362d; min-height: 580px; overflow: hidden;
+  padding: clamp(28px, 4vw, 52px) clamp(22px, 4vw, 44px) 30px;
+  align-content: center;
+  background-image: radial-gradient(ellipse at 50% 43%, #4c694f 0, transparent 68%),
+    repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, #00000014 0 1px, transparent 1px 4px);
+}
+.lud-natal .art::after {
+  content: ""; position: absolute; inset: 17px; border: 1px dashed #eed5a86b;
+  border-radius: 14px; z-index: -1; box-shadow: inset 0 0 50px #142b224d;
+}
+.lud-natal .tree {
+  position: relative; width: min(78%, 328px); display: grid; justify-items: center;
+  padding: 0; background: transparent; border: 0; cursor: pointer;
+  filter: drop-shadow(0 11px 9px #13251da6);
+  border-radius: 8px;
+}
+.lud-natal .tree:disabled { cursor: default; }
+.lud-natal .star { color: #f5ce75; font: 64px/1 Georgia, serif; margin-bottom: 3px; text-shadow: 0 0 24px #f4c40034; }
+.lud-natal .tree[aria-pressed="true"] .star { text-shadow: 0 0 18px #ffd65c; }
+.lud-natal .ornament {
+  --light: #ffe196;
+  position: absolute; left: var(--x); top: var(--y); width: 10px; height: 10px;
+  border-radius: 50%; background: #e0bb78; border: 1px dashed #fff1cd;
+  transform: translate(-50%, -50%); opacity: .7;
+}
+.lud-natal .ornament.pink { --light: #ffb2c1; }
+.lud-natal .ornament.green { --light: #b5eea0; }
+.lud-natal .ornament.blue { --light: #aee1fb; }
+.lud-natal .tree[aria-pressed="true"] .ornament {
+  background: var(--light); box-shadow: 0 0 7px 2px var(--light), 0 0 17px 3px var(--light);
+  opacity: 1;
+}
+.lud-natal .tier {
+  height: 65px; display: flex; margin-top: -1px; overflow: hidden;
+  clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+}
+.lud-natal .tier:nth-child(2) { width: 42%; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.lud-natal .tier:nth-child(3) { width: 61%; }
+.lud-natal .tier:nth-child(4) { width: 81%; }
+.lud-natal .tier:nth-child(5) { width: 100%; }
+.lud-natal .patch { flex: 1; border: 1px dashed #fff7; }
+.lud-natal .gingham {
+  background-color: #923d38;
+  background-image: repeating-linear-gradient(0deg, #f2bfa64d 0 6px, transparent 6px 14px),
+    repeating-linear-gradient(90deg, #f2bfa64d 0 6px, transparent 6px 14px);
+}
+.lud-natal .dots { background: radial-gradient(circle, #ffebbd 1.5px, transparent 2px) 0 0 / 13px 13px #a46a31; }
+.lud-natal .stripes { background: repeating-linear-gradient(55deg, #376856 0 8px, #73937a 8px 10px); }
+.lud-natal .linen { background: repeating-linear-gradient(90deg, #d8baa2 0 2px, #edcfac 2px 5px); }
+.lud-natal .mauve {
+  background: repeating-linear-gradient(45deg, #f3d7e03d 0 1px, transparent 1px 5px),
+    var(--lud-mauve);
+}
+.lud-natal .trunk { width: 15%; height: 38px; background: #b47753; border: 1px dashed #ffe4c5a0; }
+.lud-natal .message { padding: clamp(32px, 5.4vw, 74px); align-self: center; }
+.lud-natal h1 { margin: 0; font: 500 clamp(4rem, 8vw, 7rem)/.87 var(--serif); letter-spacing: -.055em; color: var(--red); }
+.lud-natal h1 em { display: block; }
+.lud-natal .message-rule { width: 58px; height: 1px; margin: 26px 0; border: 0; background: linear-gradient(90deg, #a57a34, #e0c38f); }
+.lud-natal .greeting { max-width: 34ch; margin: 0; font: clamp(1.18rem, 2.1vw, 1.42rem)/1.44 var(--serif); text-wrap: pretty; }
+.lud-natal .thanks { max-width: 40ch; margin: 15px 0 0; color: #514f46; font-size: .96rem; text-wrap: pretty; }
+.lud-natal .signature { margin: 24px 0 0; font: italic 1rem/1.5 var(--serif); }
+.lud-natal .signature strong { color: var(--lud-olive); font-size: 1.12rem; font-style: normal; font-weight: 600; }
+.lud-natal .tree-note {
+  width: min(100%, 340px); min-height: 124px; margin: 12px 0 0;
+  display: grid; align-content: center; justify-items: center; gap: 8px;
+  padding: 10px 16px; border: 1px solid transparent; border-radius: 8px;
+  text-align: center; color: #ead8ae; font: italic 1rem/1.46 var(--serif);
+}
+.lud-natal .tree-note[hidden] { display: none; }
+.lud-natal .note-seal {
+  display: grid; place-items: center; width: 23px; height: 23px;
+  border: 1px solid #d4ad65a6; border-radius: 50%;
+  color: #f5ce75; font: normal .85rem/1 Georgia, serif;
+}
+.lud-natal .tree[aria-pressed="true"] + .tree-note {
+  color: #fff6e2; border-color: #e5c17b55; background: #132b24b3;
+}
+.lud-natal .tree[aria-pressed="true"] + .tree-note .note-seal {
+  color: #26352c; background: #f5ce75; border-color: #f5ce75;
+}
+.lud-natal .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px; }
+.lud-natal .actions > a {
+  display: inline-grid; min-height: 46px; place-items: center; padding: 8px 18px;
+  border: 1px solid transparent; border-radius: 30px; text-align: center;
+  text-decoration: none; font-size: .88rem; font-weight: 650;
+}
+.lud-natal .whatsapp { background: #294638; color: white; }
+.lud-natal .actions > .site { border-color: var(--lud-mauve); color: #713e5e; }
+.lud-natal .whatsapp:hover { background: #36604a; }
+.lud-natal .site:hover { background: #f7edf2; }
+.lud-natal .card-footer {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 10px 20px; padding: 13px clamp(22px, 4vw, 44px);
+  background: #faf4e9; border-top: 1px solid #e8ddcb;
+}
+.lud-natal .brand { display: block; width: clamp(78px, 8vw, 88px); height: auto; }
+.lud-natal .credit { margin: 0; color: #645c51; font-size: .72rem; }
+.lud-natal .credit a { color: inherit; text-underline-offset: .18em; }
+.lud-natal :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.lud-natal .tree:focus-visible { outline-color: var(--lud-yellow); }
+.lud-natal .spark { position: absolute; pointer-events: none; color: #ffe4ac; animation: lud-natal-twinkle 1.15s ease both; }
+@keyframes lud-natal-twinkle {
+  from { opacity: 0; transform: translateY(10px) scale(.4); }
+  40% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-20px) scale(1.25); }
+}
+@media (max-width: 760px) {
+  .lud-natal .card { width: min(100%, 540px); grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+  .lud-natal .art { min-height: 350px; padding: 25px 22px 19px; }
+  .lud-natal .art::after { inset: 12px; border-radius: 10px; }
+  .lud-natal .tree { width: min(68%, 230px); }
+  .lud-natal .tier { height: 41px; }
+  .lud-natal .trunk { height: 24px; }
+  .lud-natal .star { font-size: 43px; }
+  .lud-natal h1 { font-size: clamp(2.85rem, 10.5vw, 5rem); }
+  .lud-natal h1 em { display: inline; }
+  .lud-natal .message { padding: 34px clamp(22px, 7vw, 42px) 36px; }
+  .lud-natal .message-rule { margin: 20px 0; }
+  .lud-natal .tree-note { margin-top: 9px; }
+}
+@media (max-width: 440px) {
+  .lud-natal .actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .lud-natal .tree-note { padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lud-natal .spark { animation: none; }
+}
+
+.lud-natal .brand { max-width: 100%; margin: 0; }
+
+.lud-natal .patch {
+  box-shadow: inset 0 0 12px #271a1740, inset 0 1px 0 #fff4de40;
+}
+
+.lud-natal .tree[aria-pressed="true"] + .tree-note {
+  background-image: linear-gradient(135deg, #e5c17b14, transparent 60%);
+  box-shadow: 0 6px 18px #0e211a36, inset 0 0 0 3px #e5c17b12;
+}
+
+.lud-natal .tree[aria-pressed="true"] + .tree-note .note-seal {
+  box-shadow: 0 0 0 3px #f5ce7524;
+}
+
